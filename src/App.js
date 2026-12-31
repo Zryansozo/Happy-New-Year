@@ -45,6 +45,7 @@ import {
   letter,
   memories,
   universe,
+  track,
   midnight,
 } from "./content";
 import CoverPet from "./CoverPet";
@@ -229,7 +230,7 @@ function Album() {
     </div>
   );
 }
-function Objects({ n, calm, effects, go, toggleRain, rain }) {
+function Objects({ n, calm, effects, go, toggleRain, rain, music, song }) {
   const [pick, P] = useState(-1),
     [wish, W] = useState(false);
   const items = n === 8 ? memories : universe;
@@ -320,8 +321,8 @@ function Objects({ n, calm, effects, go, toggleRain, rain }) {
             </button>
           )}
           {name === "Music box" && (
-            <button className="link" onClick={() => W(!wish)}>
-              {wish ? "♫　Close music box" : "Wind the music box"}
+            <button className="link" onClick={song}>
+              {music ? "♫　Pause music" : "Wind the music box"}
             </button>
           )}
           {name === "Bus" && (
@@ -603,6 +604,8 @@ function Chapter({
   effects,
   toggleRain,
   rain,
+  music,
+  song,
   opened,
   unseal,
   visited,
@@ -710,7 +713,7 @@ function Chapter({
           </>
         )}
         {[8, 10].includes(n) && (
-          <Objects {...{ n, calm, effects, go, toggleRain, rain }} />
+          <Objects {...{ n, calm, effects, go, toggleRain, rain, music, song }} />
         )}
 
         {n === 13 &&
@@ -1047,7 +1050,7 @@ export default function App() {
     go(0);
   }
   const settings = [
-    ["Music · The Only Exception", Music2, music, song],
+    ["Music · " + track, Music2, music, song],
     ["Rain on glass", CloudRain, rain, toggleRain],
     [
       "Rain sounds",
@@ -1084,7 +1087,7 @@ export default function App() {
         ref={audio}
         loop
         preload="none"
-        src="song.mp3"
+        src="wave-to-earth-love.mp3"
         onPlaying={() => {
           U(true);
           err(false);
@@ -1162,6 +1165,8 @@ export default function App() {
               effects,
               toggleRain,
               rain,
+              music,
+              song,
               opened,
               unseal,
               visited,

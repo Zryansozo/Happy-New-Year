@@ -132,13 +132,14 @@ export const memories = [
   ["Tickets", "To All the Boys I’ve Loved Before • All three films, for you."],
   ["A hug", "“Just being in her presence, and that’s all matters to me.”"],
 ];
+export const track = "wave to earth · love.";
 export const universe = [
   ["Birthday", "October 9 · Make a wish"],
   ["Browncess", "Oh look, Browncess is also here!"],
   ["Mountains", "Rain, mountains and a sky full of stars."],
   ["Snacks", "Lafing, Kinder Joy and a Coca-Cola."],
   ["Cinema", "To All the Boys I’ve Loved Before"],
-  ["Music box", "Green Day · Last Night on Earth"],
+  ["Music box", track],
   ["Poetry", "“It all began when I read what you wrote”"],
   [
     "Classroom",
