@@ -1,0 +1,120 @@
+.browncess {
+  background: none;
+  border: none;
+  padding: 0;
+  overflow: visible;
+  cursor: pointer;
+  line-height: 1;
+  isolation: isolate;
+}
+.app .pet.browncess {
+  width: clamp(135px, min(16vw, 25vh), 245px);
+  left: 23%;
+  z-index: 5;
+  animation: none;
+}
+.browncess svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.browncess.friend {
+  display: block;
+  position: relative;
+  width: min(88%, 294px);
+  margin: 16px auto 8px;
+  filter: drop-shadow(0 6px 5px #9b4c472b);
+}
+.browncess .puppyBubble {
+  position: absolute;
+  left: 3%;
+  bottom: 98%;
+  white-space: nowrap;
+  padding: 6px 13px;
+  color: #822f49;
+  background: #fff7e9;
+  border: 1.5px solid #cb7081;
+  border-radius: 50px;
+  font: 500 clamp(17px, 1.7vw, 23px)/1.1 Caveat, cursive;
+  filter: drop-shadow(0 3px 3px #5b1c3938);
+  transform-origin: 70% bottom;
+}
+.puppyBubble:after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border: inherit;
+  border-top: none;
+  border-left: none;
+  width: 10px;
+  height: 10px;
+  bottom: -6px;
+  left: 66%;
+  transform: skewX(22deg) rotate(45deg);
+}
+.puppyBubble span {
+  margin-left: 6px;
+  color: #df5379;
+  font: 14px Georgia, serif;
+}
+.browncess[data-awake="true"] .puppyBubble {
+  background: #ffe2e9;
+}
+.friend .puppyBubble {
+  bottom: 79%;
+  left: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app:not(.calm) .browncess[data-awake="false"]:not(:hover) .puppyBubble {
+    animation: puppyInvite 3s ease-in-out infinite;
+  }
+  @keyframes puppyInvite {
+    50% { transform: translateY(-4px) rotate(-3deg); }
+  }
+}
+@media (max-width: 760px), (max-height: 510px) {
+  .browncess .puppyBubble { padding: 5px 9px; }
+}
+@media (max-width: 480px) and (max-height: 720px) {
+  .pet.browncess .puppyBubble { bottom: 95%; left: 0; }
+}
+.browncess .petHeart {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  color: #ff769a;
+  font-size: 23px;
+  text-shadow: 0 1px 2px white;
+}
+.browncess:focus-visible {
+  outline: 2px solid #ec829b;
+  outline-offset: 4px;
+  border-radius: 40%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app:not(.calm) .browncess:hover .brownEar {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: earFlick 0.48s ease-out;
+  }
+  @keyframes earFlick {
+    45% {
+      transform: rotate(13deg);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .app .pet.browncess {
+    left: 3%;
+    bottom: 20%;
+    width: clamp(119px, 34vw, 158px);
+  }
+}
+@media (max-height: 510px) {
+  .app .pet.browncess {
+    left: 12%;
+    bottom: 15%;
+    width: 112px;
+  }
+}
