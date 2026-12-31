@@ -149,7 +149,9 @@ export const letter = [
   "I started this year by loving you, and now I’m gonna end it by loving you as well.",
   "Regardless of us not being in contact that much, I would always be here for you. Anytime, anywhere. I will always be here.",
   "I’m just grateful for your presence, for you just being in my life.",
-  "I wish you nothing but happiness, prosperity, and peace, and that you would do so good and grow so much as a person, and I wish for your well-being forever, every time.",
+  "I’m praying that you achieve everything you set your eyes on and that every dream you shared comes closer to being fulfilled, if not fulfilled entirely. Ik how strong you are and how resilient you can be, so I don’t think you need my wishes to stay composed and focused. But beneath that strong woman, I also know how tender-hearted you are. I hope you never lose that tenderness, no matter what life brings your way.",
+  "I hope next year brings you more happiness, prosperity and peace. Keep smiling and loving like always and don’t let anything bother you. You’re perfect just the way you are, and I hope the coming year lets you see even more of how wonderful that person is.",
+  "Wishing you a wonderful new year ahead and good health.",
   "With love,\nAryan",
 ];
 export const midnight = Date.parse("2027-01-01T00:00:00+05:30");
