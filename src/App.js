@@ -3,6 +3,7 @@ import Quill from "./Quill";
 import React, { useEffect, useState, useRef } from "react";
 import {
   BookOpen,
+  ArrowUpRight,
   ArrowRight,
   ArrowLeft,
   Music2,
@@ -346,6 +347,23 @@ function Objects({ n, calm, effects, go, toggleRain, rain, music, song }) {
     </>
   );
 }
+function SubstackLink() {
+  return (
+    <div className="substackLink">
+      <div aria-hidden="true">✦</div>
+      <a
+        href="https://iiiblamedostoevsky.substack.com/p/the-bird-that-failed-to-mime-love"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="substackHint"
+      >
+        <Feather aria-hidden="true" /> Read on Substack{" "}
+        <ArrowUpRight aria-hidden="true" />
+      </a>
+      <span id="substackHint">Opens in a new tab.</span>
+    </div>
+  );
+}
 function Reader({ initial, close, open, go, effects }) {
   const [i, set] = useState(initial),
     [night, N] = useSave("night", false),
@@ -360,6 +378,7 @@ function Reader({ initial, close, open, go, effects }) {
     wheelGesture = useRef({}),
     start = useRef(0);
   const [date, title, body, images] = poems[i];
+  const isArticle = i === 13;
   const sealed = [4, 10].includes(i) && !open;
   const text = sealed
     ? "Sealed on March 25.\nSent on December 11 at 4:21 PM IST."
@@ -394,6 +413,18 @@ function Reader({ initial, close, open, go, effects }) {
         list.push(text.slice(a, l));
         a = l;
       }
+      if (isArticle && list.length) {
+        // Keep the closing paragraph with its link when the last page is full.
+        const last = list[list.length - 1];
+        const cut = last.lastIndexOf("\n\n") + 2;
+        const space = document.createElement("div");
+        space.className = "substackLink";
+        el.textContent = last;
+        el.appendChild(space);
+        if (cut > 1 && cut < last.length && el.scrollHeight > height) {
+          list.splice(-1, 1, last.slice(0, cut), last.slice(cut));
+        }
+      }
       el.textContent = "";
       split(list);
       I(Math.floor(Math.min(start.current, list.length - 1) / count) * count);
@@ -409,7 +440,7 @@ function Reader({ initial, close, open, go, effects }) {
       alive = false;
       obs.disconnect();
     };
-  }, [text, big, i]);
+  }, [text, big, i, isArticle]);
   function move(dir) {
     const at = index + dir * cols;
     if (at < 0 || at >= pages.length) return;
@@ -512,14 +543,21 @@ function Reader({ initial, close, open, go, effects }) {
             {!j && (
               <div className="lines measure" aria-hidden="true" ref={probe} />
             )}
-            <div key={i + "-" + index} className="lines">
-              {pages[index + j]}
-              {sealed && !j && (
-                <button className="link" onClick={() => go(13)}>
-                  Go to December 11
-                </button>
-              )}
-            </div>
+            {isArticle && index + j === pages.length - 1 ? (
+              <div className="articleEnd" key={index}>
+                <div className="lines">{pages[index + j]}</div>
+                <SubstackLink />
+              </div>
+            ) : (
+              <div key={i + "-" + index} className="lines">
+                {pages[index + j]}
+                {sealed && !j && (
+                  <button className="link" onClick={() => go(13)}>
+                    Go to December 11
+                  </button>
+                )}
+              </div>
+            )}
             <small>{pages[index + j] ? index + j + 1 : "✦"}</small>
           </section>
         ))}
@@ -586,17 +624,33 @@ function Reader({ initial, close, open, go, effects }) {
     </div>
   );
 }
-function Envelope({ onClick, label }) {
+function PortraitStamp() {
+  return (
+    <i className="portraitStamp" aria-hidden="true">
+      <i className="stampFrame">
+        <img src="portrait-stamp.png" alt="" />
+      </i>
+      <i className="postmark">
+        01 JAN
+        <br />
+        2027
+      </i>
+    </i>
+  );
+}
+function Envelope({ onClick, label, stamped = false }) {
   return (
     <button className="envelope" onClick={onClick}>
       <span>
         <Heart fill="currentColor" />
       </span>
+      {stamped && <PortraitStamp />}
       <b>{label}</b>
     </button>
   );
 }
 function Chapter({
+  showPhoto,
   n,
   go,
   read,
@@ -643,6 +697,19 @@ function Chapter({
           <span className="lilyAside">
             {"(since you won’t let me give them to you in person :{)"}
           </span>
+        )}
+        {n === 18 && (
+          <button
+            type="button"
+            className="christmasPrint"
+            onClick={showPhoto}
+            aria-label="View full Christmas photo"
+          >
+            <img
+              src="christmas-tree.jpg"
+              alt="Sophal pointing at a Christmas tree decorated with red bows and lights"
+            />
+          </button>
         )}
         {note && <p>{note}</p>}
         {quote && <blockquote>{quote}</blockquote>}
@@ -713,7 +780,9 @@ function Chapter({
           </>
         )}
         {[8, 10].includes(n) && (
-          <Objects {...{ n, calm, effects, go, toggleRain, rain, music, song }} />
+          <Objects
+            {...{ n, calm, effects, go, toggleRain, rain, music, song }}
+          />
         )}
 
         {n === 13 &&
@@ -822,12 +891,15 @@ function Chapter({
             <Sculpture kind="flower" count={18} calm={calm} />
             {step ? (
               <div className="paper" ref={letterStart}>
+                <div className="letterCrest">
+                  <PortraitStamp />
+                </div>
                 {letter.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
             ) : (
-              <Envelope label="Open your letter" onClick={() => S(1)} />
+              <Envelope stamped label="Open your letter" onClick={() => S(1)} />
             )}
           </>
         )}
@@ -1079,7 +1151,9 @@ export default function App() {
       }}
     >
       <Theatre n={n} calm={calm} go={go} />
-      {!n && <CoverPet calm={calm} effects={effects} autoPlay={firstCover.current} />}
+      {!n && (
+        <CoverPet calm={calm} effects={effects} autoPlay={firstCover.current} />
+      )}
       <Renderer calm={calm} />
       <div className="shade" />
       <Sky rain={rain && !(end && n >= 17)} calm={calm} burst={burst} />
@@ -1157,6 +1231,7 @@ export default function App() {
           </section>
         ) : (
           <Chapter
+            showPhoto={() => M("christmas")}
             {...{
               n,
               go,
@@ -1225,6 +1300,15 @@ export default function App() {
           <Envelope
             label="December 11 · Break the seal"
             onClick={() => go(13)}
+          />
+        </Dialog>
+      )}
+      {modal === "christmas" && (
+        <Dialog title="Sophal" close={() => M("")}>
+          <img
+            className="christmasFull"
+            src="christmas-tree.jpg"
+            alt="Sophal beside the Christmas tree"
           />
         </Dialog>
       )}

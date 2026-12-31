@@ -24,7 +24,7 @@ export function handleWheel(event, area, gesture, turn) {
   const panes = [
     area,
     ...area.querySelectorAll(
-      ".chapter,.leftPage,.rightPage,.lines:not(.measure),.running",
+      ".chapter,.leftPage,.rightPage,.lines:not(.measure),.articleEnd,.running",
     ),
   ];
   const canScroll = (el) => {
